@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – FreshMart</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <style>
+    body { background: var(--cream-50); min-height: 100vh; }
+
+    .auth-page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - var(--nav-height));
+    }
+
+    /* Left panel - branding */
+    .auth-brand {
+      background: linear-gradient(145deg, var(--yellow-900, #4a3200) 0%, #2d1800 50%, var(--yellow-800, #7a5200) 100%);
+      padding: var(--space-16);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-brand-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .auth-brand-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .auth-brand-circle:nth-child(1) { width: 500px; height: 500px; top: -200px; right: -150px; }
+    .auth-brand-circle:nth-child(2) { width: 300px; height: 300px; bottom: -100px; left: -80px; }
+    .auth-brand-circle:nth-child(3) { width: 150px; height: 150px; top: 40%; left: 20%; background: rgba(245,166,35,0.08); }
+
+    .auth-brand-content { position: relative; z-index: 2; }
+
+    .auth-logo {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-8);
+    }
+    .auth-logo span { color: var(--accent); font-style: italic; }
+
+    .auth-brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3vw, 48px);
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-5);
+    }
+
+    .auth-brand-title em { color: var(--accent); font-style: italic; }
+
+    .auth-brand-subtitle {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: var(--space-10);
+      max-width: 400px;
+    }
+
+    .auth-perks { display: flex; flex-direction: column; gap: var(--space-4); }
+
+    .auth-perk {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+    }
+
+    .auth-perk-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .auth-testimonial {
+      margin-top: var(--space-10);
+      padding: var(--space-6);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(8px);
+    }
+
+    .auth-testimonial-text { font-size: 14px; color: rgba(255,255,255,0.8); font-style: italic; line-height: 1.6; margin-bottom: var(--space-4); }
+    .auth-testimonial-author { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+    /* Right panel - forms */
+    .auth-form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-10) var(--space-8);
+      background: var(--surface);
+    }
+
+    .auth-form-container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* Tabs */
+    .auth-tabs {
+      display: flex;
+      background: var(--surface-2);
+      border-radius: var(--radius-full);
+      padding: 4px;
+      margin-bottom: var(--space-8);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      color: var(--text-secondary);
+      border: none;
+      background: none;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--yellow-800, #7a5200);
+      box-shadow: var(--shadow-sm);
+      font-weight: 700;
+    }
+
+    /* Form panels */
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; animation: fade-in 0.3s ease; }
+
+    .auth-form-title { font-size: 26px; font-weight: 900; color: var(--text-primary); margin-bottom: 6px; font-family: var(--font-display); }
+    .auth-form-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: var(--space-8); }
+
+    /* Social login */
+    .social-login { display: flex; gap: var(--space-3); margin-bottom: var(--space-6); }
+    .social-btn {
+      flex: 1;
+      padding: 11px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .social-btn:hover { border-color: var(--yellow-500, #f5b800); background: var(--yellow-50, #fffbeb); }
+    .social-btn-icon { font-size: 18px; }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Password field */
+    .password-field { position: relative; }
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+    .password-toggle:hover { color: var(--yellow-700, #a86d00); }
+
+    /* Password strength */
+    .password-strength { margin-top: 6px; }
+    .strength-bars { display: flex; gap: 4px; margin-bottom: 4px; }
+    .strength-bar { flex: 1; height: 3px; border-radius: 2px; background: var(--border); transition: background var(--transition-base); }
+    .strength-bar.filled-weak { background: var(--red); }
+    .strength-bar.filled-medium { background: var(--accent); }
+    .strength-bar.filled-strong { background: var(--success); }
+    .strength-label { font-size: 11px; color: var(--text-muted); }
+
+    /* Submit button */
+    .auth-submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--yellow-500, #f5b800);
+      color: var(--yellow-950, #2d1f00);
+      border-radius: var(--radius-full);
+      font-size: 15px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(245,184,0,0.35);
+      margin-top: var(--space-6);
+    }
+
+    .auth-submit-btn:hover { background: var(--yellow-400, #ffd033); transform: translateY(-1px); box-shadow: 0 12px 32px rgba(245,184,0,0.45); }
+    .auth-submit-btn:active { transform: translateY(0); }
+    .auth-submit-btn:disabled { opacity: 0.7; pointer-events: none; }
+
+    /* Terms */
+    .auth-terms {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: var(--space-4);
+      line-height: 1.6;
+    }
+    .auth-terms a { color: var(--yellow-700, #a86d00); font-weight: 600; }
+
+    /* Links */
+    .auth-link { color: var(--yellow-700, #a86d00); font-weight: 600; cursor: pointer; }
+    .auth-link:hover { text-decoration: underline; }
+
+    /* Alert */
+    .auth-alert {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      margin-bottom: var(--space-5);
+      display: none;
+    }
+    .auth-alert.error { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }
+    .auth-alert.success { background: var(--yellow-100); color: var(--yellow-800); border: 1px solid var(--yellow-400); }
+    .auth-alert.active { display: block; animation: fade-in 0.3s ease; }
+
+    /* Loading spinner inline */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    /* OTP verification */
+    .otp-inputs { display: flex; gap: 10px; justify-content: center; margin: var(--space-6) 0; }
+    .otp-input {
+      width: 54px; height: 60px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+    .otp-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(245,184,0,0.18); }
+
+    /* Name row */
+    .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+
+    /* Forgot password panel */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: var(--space-6);
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+    .back-link:hover { color: var(--yellow-700, #a86d00); }
+
+    @media (max-width: 900px) {
+      .auth-page { grid-template-columns: 1fr; }
+      .auth-brand { display: none; }
+      .auth-form-panel { padding: var(--space-8) var(--space-5); min-height: calc(100vh - var(--nav-height)); }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+
+<div class="auth-page">
+
+  <!-- Left: Brand Panel -->
+  <div class="auth-brand">
+    <div class="auth-brand-decor">
+      <div class="auth-brand-circle"></div>
+      <div class="auth-brand-circle"></div>
+      <div class="auth-brand-circle"></div>
+    </div>
+    <div class="auth-brand-content">
+      <div class="auth-logo">Fresh<span>Mart</span></div>
+      <h1 class="auth-brand-title">
+        Shop Fresh,<br>Live <em>Healthy</em>
+      </h1>
+      <p class="auth-brand-subtitle">
+        Join over 50,000 Lagosians who trust FreshMart for their daily groceries. Fresh produce, great prices, fast delivery.
+      </p>
+      <div class="auth-perks">
+        <div class="auth-perk">
+          <div class="auth-perk-icon">🚚</div>
+          <span>Express delivery in 2 hours across Lagos</span>
+        </div>
+        <div class="auth-perk">
+          <div class="auth-perk-icon">💳</div>
+          <span>Secure payments via Paystack & Flutterwave</span>
+        </div>
+        <div class="auth-perk">
+          <div class="auth-perk-icon">🎁</div>
+          <span>Earn loyalty points on every purchase</span>
+        </div>
+        <div class="auth-perk">
+          <div class="auth-perk-icon">🌱</div>
+          <span>100% organic and farm-fresh selections</span>
+        </div>
+      </div>
+      <div class="auth-testimonial">
+        <div class="auth-testimonial-text">"FreshMart makes grocery shopping so easy! The quality is always top-notch and delivery is super fast. Highly recommended!"</div>
+        <div class="auth-testimonial-author">⭐⭐⭐⭐⭐ — Amaka O., Lekki</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Form Panel -->
+  <div class="auth-form-panel">
+    <div class="auth-form-container">
+
+      <!-- Main tabs: Login / Register -->
+      <div class="auth-tabs" id="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign In</button>
+        <button class="auth-tab" data-tab="register">Create Account</button>
+      </div>
+
+      <!-- Alert -->
+      <div class="auth-alert" id="auth-alert"></div>
+
+      <!-- ===== LOGIN PANEL ===== -->
+      <div class="auth-panel active" id="panel-login">
+        <h2 class="auth-form-title">Welcome back! 👋</h2>
+        <p class="auth-form-subtitle">Sign in to your FreshMart account</p>
+
+        <div class="social-login">
+          <button class="social-btn" id="google-login">
+            <span class="social-btn-icon">🔵</span> Google
+          </button>
+          <button class="social-btn" id="facebook-login">
+            <span class="social-btn-icon">🔷</span> Facebook
+          </button>
+        </div>
+        <div class="auth-divider">or continue with email</div>
+
+        <form id="login-form">
+          <div class="form-group" style="margin-bottom:var(--space-4)">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:var(--space-3)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <label class="form-label" for="login-password">Password</label>
+              <button type="button" class="auth-link" style="font-size:13px" id="forgot-link">Forgot password?</button>
+            </div>
+            <div class="password-field">
+              <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+              <button type="button" class="password-toggle" data-target="login-password">👁️</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:var(--space-2)">
+            <input type="checkbox" id="remember-me" style="width:16px;height:16px;accent-color:var(--primary)">
+            <label for="remember-me" style="font-size:13px;color:var(--text-secondary);cursor:pointer">Remember me for 30 days</label>
+          </div>
+
+          <button type="submit" class="auth-submit-btn" id="login-btn">
+            <span id="login-btn-text">Sign In</span>
+            <div class="spinner" id="login-spinner"></div>
+          </button>
+        </form>
+
+        <p style="text-align:center;font-size:14px;margin-top:var(--space-5);color:var(--text-muted)">
+          Don't have an account?
+          <button class="auth-link" data-tab="register">Create one free →</button>
+        </p>
+      </div>
+
+      <!-- ===== REGISTER PANEL ===== -->
+      <div class="auth-panel" id="panel-register">
+        <h2 class="auth-form-title">Create your account 🎉</h2>
+        <p class="auth-form-subtitle">Join FreshMart and start shopping fresh today</p>
+
+        <div class="social-login">
+          <button class="social-btn">
+            <span class="social-btn-icon">🔵</span> Sign up with Google
+          </button>
+        </div>
+        <div class="auth-divider">or sign up with email</div>
+
+        <form id="register-form">
+          <div class="name-row" style="margin-bottom:var(--space-4)">
+            <div class="form-group">
+              <label class="form-label" for="reg-firstname">First Name</label>
+              <input type="text" id="reg-firstname" class="form-control" placeholder="Amaka" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-lastname">Last Name</label>
+              <input type="text" id="reg-lastname" class="form-control" placeholder="Okafor" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:var(--space-4)">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" required>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:var(--space-4)">
+            <label class="form-label" for="reg-phone">Phone Number (optional)</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="08012345678">
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:var(--space-3)">
+            <label class="form-label" for="reg-password">Password</label>
+            <div class="password-field">
+              <input type="password" id="reg-password" class="form-control" placeholder="Min. 8 characters" required id="reg-password">
+              <button type="button" class="password-toggle" data-target="reg-password">👁️</button>
+            </div>
+            <div class="password-strength" id="password-strength">
+              <div class="strength-bars">
+                <div class="strength-bar" id="str-bar-1"></div>
+                <div class="strength-bar" id="str-bar-2"></div>
+                <div class="strength-bar" id="str-bar-3"></div>
+                <div class="strength-bar" id="str-bar-4"></div>
+              </div>
+              <div class="strength-label" id="str-label">Enter a password</div>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:var(--space-5)">
+            <label class="form-label" for="reg-confirm-password">Confirm Password</label>
+            <div class="password-field">
+              <input type="password" id="reg-confirm-password" class="form-control" placeholder="Repeat password" required>
+              <button type="button" class="password-toggle" data-target="reg-confirm-password">👁️</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:var(--space-2)">
+            <input type="checkbox" id="agree-terms" style="width:16px;height:16px;accent-color:var(--primary);margin-top:2px;flex-shrink:0" required>
+            <label for="agree-terms" style="font-size:13px;color:var(--text-secondary);cursor:pointer;line-height:1.5">
+              I agree to FreshMart's <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:var(--space-2)">
+            <input type="checkbox" id="newsletter-opt" style="width:16px;height:16px;accent-color:var(--primary)" checked>
+            <label for="newsletter-opt" style="font-size:13px;color:var(--text-secondary);cursor:pointer">
+              Get weekly deals and offers via email 🎁
+            </label>
+          </div>
+
+          <button type="submit" class="auth-submit-btn" id="register-btn">
+            <span id="register-btn-text">Create Free Account</span>
+            <div class="spinner" id="register-spinner"></div>
+          </button>
+        </form>
+
+        <p style="text-align:center;font-size:14px;margin-top:var(--space-5);color:var(--text-muted)">
+          Already have an account?
+          <button class="auth-link" data-tab="login">Sign in →</button>
+        </p>
+      </div>
+
+      <!-- ===== FORGOT PASSWORD PANEL ===== -->
+      <div class="auth-panel" id="panel-forgot">
+        <button class="back-link" id="back-to-login">← Back to Sign In</button>
+        <h2 class="auth-form-title">Forgot password? 🔑</h2>
+        <p class="auth-form-subtitle">Enter your email and we'll send you a reset link.</p>
+
+        <form id="forgot-form">
+          <div class="form-group" style="margin-bottom:var(--space-6)">
+            <label class="form-label" for="forgot-email">Email Address</label>
+            <input type="email" id="forgot-email" class="form-control" placeholder="you@example.com" required>
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="auth-submit-btn" id="forgot-btn">
+            <span>Send Reset Link</span>
+            <div class="spinner" id="forgot-spinner"></div>
+          </button>
+        </form>
+      </div>
+
+      <!-- ===== RESET PASSWORD PANEL ===== -->
+      <div class="auth-panel" id="panel-reset">
+        <h2 class="auth-form-title">Set new password 🔐</h2>
+        <p class="auth-form-subtitle">Enter your new password below.</p>
+
+        <form id="reset-form">
+          <div class="form-group" style="margin-bottom:var(--space-4)">
+            <label class="form-label" for="reset-password">New Password</label>
+            <div class="password-field">
+              <input type="password" id="reset-password" class="form-control" placeholder="Min. 8 characters" required>
+              <button type="button" class="password-toggle" data-target="reset-password">👁️</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group" style="margin-bottom:var(--space-6)">
+            <label class="form-label" for="reset-confirm">Confirm New Password</label>
+            <div class="password-field">
+              <input type="password" id="reset-confirm" class="form-control" placeholder="Repeat password" required>
+              <button type="button" class="password-toggle" data-target="reset-confirm">👁️</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="auth-submit-btn">Reset Password</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import './js/modules/navbar.js';
+  import { authApi, auth } from './js/modules/api.js';
+  import { toast, validator, fmt } from './js/modules/ui.js';
+
+  // Redirect if already logged in
+  if (auth.isLoggedIn()) {
+    const redirect = new URLSearchParams(window.location.search).get('redirect') || '/';
+    window.location.href = redirect;
+  }
+
+  const showAlert = (msg, type = 'error') => {
+    const el = document.getElementById('auth-alert');
+    el.textContent = msg;
+    el.className = `auth-alert ${type} active`;
+  };
+
+  const hideAlert = () => {
+    document.getElementById('auth-alert').className = 'auth-alert';
+  };
+
+  const setLoading = (btnId, spinnerId, loading) => {
+    const btn = document.getElementById(btnId);
+    const spinner = document.getElementById(spinnerId);
+    const text = btn?.querySelector('span');
+    if (loading) {
+      btn?.setAttribute('disabled', true);
+      if (spinner) spinner.style.display = 'block';
+      if (text) text.style.opacity = '0.6';
+    } else {
+      btn?.removeAttribute('disabled');
+      if (spinner) spinner.style.display = 'none';
+      if (text) text.style.opacity = '1';
+    }
+  };
+
+  // Tab switching
+  const showPanel = (panelId) => {
+    document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`panel-${panelId}`)?.classList.add('active');
+    hideAlert();
+
+    // Update tabs
+    document.querySelectorAll('.auth-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.tab === panelId);
+    });
+
+    // Show/hide tabs bar
+    const showTabs = ['login', 'register'].includes(panelId);
+    document.getElementById('auth-tabs').style.display = showTabs ? 'flex' : 'none';
+  };
+
+  document.querySelectorAll('.auth-tab, [data-tab]').forEach(el => {
+    el.addEventListener('click', () => showPanel(el.dataset.tab));
+  });
+
+  document.getElementById('forgot-link').addEventListener('click', () => showPanel('forgot'));
+  document.getElementById('back-to-login').addEventListener('click', () => showPanel('login'));
+
+  // Check for reset token in URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const resetToken = urlParams.get('token');
+  const mode = urlParams.get('mode');
+
+  if (resetToken) showPanel('reset');
+  else if (mode === 'register') showPanel('register');
+
+  // Password toggle
+  document.querySelectorAll('.password-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (input) {
+        input.type = input.type === 'password' ? 'text' : 'password';
+        btn.textContent = input.type === 'password' ? '👁️' : '🔒';
+      }
+    });
+  });
+
+  // Password strength meter
+  const checkStrength = (password) => {
+    let score = 0;
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+    return Math.min(4, score);
+  };
+
+  document.getElementById('reg-password')?.addEventListener('input', (e) => {
+    const strength = checkStrength(e.target.value);
+    const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+    const classes = ['', 'filled-weak', 'filled-medium', 'filled-medium', 'filled-strong'];
+    for (let i = 1; i <= 4; i++) {
+      const bar = document.getElementById(`str-bar-${i}`);
+      bar.className = `strength-bar ${i <= strength ? classes[strength] : ''}`;
+    }
+    document.getElementById('str-label').textContent = e.target.value ? labels[strength] || 'Weak' : 'Enter a password';
+    document.getElementById('str-label').style.color = strength >= 3 ? 'var(--success)' : strength === 2 ? 'var(--warning)' : 'var(--error)';
+  });
+
+  // ===== LOGIN =====
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideAlert();
+
+    const isValid = validator.validate({
+      '#login-email': [v => validator.required(v, 'Email'), v => validator.email(v)],
+      '#login-password': [v => validator.required(v, 'Password')]
+    });
+    if (!isValid) return;
+
+    setLoading('login-btn', 'login-spinner', true);
+    try {
+      const res = await authApi.login({
+        email: document.getElementById('login-email').value.trim(),
+        password: document.getElementById('login-password').value
+      });
+
+      auth.setToken(res.token);
+      auth.setUser(res.data.user);
+
+      toast.success(`Welcome back, ${res.data.user.firstName}! 👋`);
+      const redirect = urlParams.get('redirect') || (auth.isAdmin() ? '/admin' : '/');
+      setTimeout(() => window.location.href = redirect, 800);
+
+    } catch (err) {
+      showAlert(err.message || 'Login failed. Please try again.');
+    } finally {
+      setLoading('login-btn', 'login-spinner', false);
+    }
+  });
+
+  // ===== REGISTER =====
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideAlert();
+
+    const password = document.getElementById('reg-password').value;
+    const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+    const isValid = validator.validate({
+      '#reg-firstname': [v => validator.required(v, 'First name')],
+      '#reg-lastname': [v => validator.required(v, 'Last name')],
+      '#reg-email': [v => validator.required(v, 'Email'), v => validator.email(v)],
+      '#reg-password': [v => validator.password(v)]
+    });
+
+    if (!isValid) return;
+
+    if (password !== confirmPassword) {
+      const confirmInput = document.getElementById('reg-confirm-password');
+      confirmInput.classList.add('error');
+      confirmInput.closest('.form-group').querySelector('.form-error').textContent = 'Passwords do not match';
+      return;
+    }
+
+    if (!document.getElementById('agree-terms').checked) {
+      showAlert('Please accept the Terms of Service to continue.');
+      return;
+    }
+
+    setLoading('register-btn', 'register-spinner', true);
+    try {
+      const res = await authApi.register({
+        firstName: document.getElementById('reg-firstname').value.trim(),
+        lastName: document.getElementById('reg-lastname').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        phone: document.getElementById('reg-phone').value.trim() || undefined,
+        password,
+        preferences: { newsletter: document.getElementById('newsletter-opt').checked }
+      });
+
+      auth.setToken(res.token);
+      auth.setUser(res.data.user);
+
+      showAlert(`🎉 Account created! Welcome to FreshMart, ${res.data.user.firstName}!`, 'success');
+      toast.success('Account created successfully!');
+      setTimeout(() => window.location.href = '/', 1200);
+
+    } catch (err) {
+      showAlert(err.message || 'Registration failed. Please try again.');
+    } finally {
+      setLoading('register-btn', 'register-spinner', false);
+    }
+  });
+
+  // ===== FORGOT PASSWORD =====
+  document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideAlert();
+
+    const email = document.getElementById('forgot-email').value.trim();
+    if (!email) return;
+
+    setLoading('forgot-btn', 'forgot-spinner', true);
+    try {
+      await authApi.forgotPassword(email);
+      showAlert(`✅ Reset link sent! Check ${email} for instructions.`, 'success');
+    } catch (err) {
+      showAlert(err.message || 'Failed to send reset email.');
+    } finally {
+      setLoading('forgot-btn', 'forgot-spinner', false);
+    }
+  });
+
+  // ===== RESET PASSWORD =====
+  document.getElementById('reset-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideAlert();
+
+    const password = document.getElementById('reset-password').value;
+    const confirm = document.getElementById('reset-confirm').value;
+
+    if (password !== confirm) {
+      showAlert('Passwords do not match.');
+      return;
+    }
+
+    if (password.length < 8) {
+      showAlert('Password must be at least 8 characters.');
+      return;
+    }
+
+    try {
+      await authApi.resetPassword(resetToken, password);
+      showAlert('✅ Password reset successfully! Redirecting to login...', 'success');
+      setTimeout(() => showPanel('login'), 2000);
+    } catch (err) {
+      showAlert(err.message || 'Reset failed. The link may have expired.');
+    }
+  });
+</script>
+</body>
+</html>

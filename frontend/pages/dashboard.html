@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account – FreshMart</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <style>
+    body { background: var(--cream-50); }
+    .dashboard-layout { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-6); padding: var(--space-8) 0 var(--space-16); }
+    .dashboard-sidebar { position: sticky; top: calc(var(--nav-height) + 16px); height: fit-content; }
+    .sidebar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; }
+    .user-info-block { padding: var(--space-6); background: linear-gradient(135deg, var(--yellow-900, #4a3200), var(--yellow-800, #7a5200)); color: white; text-align: center; }
+    .user-avatar { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: white; margin: 0 auto var(--space-3); border: 3px solid rgba(255,255,255,0.3); }
+    .user-name { font-family: var(--font-display); font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .user-email { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .sidebar-nav { padding: var(--space-3) 0; }
+    .sidebar-nav-item { display: flex; align-items: center; gap: var(--space-3); padding: 12px var(--space-5); font-size: 14px; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all var(--transition-fast); text-decoration: none; }
+    .sidebar-nav-item:hover { background: var(--surface-2); color: var(--primary); }
+    .sidebar-nav-item.active { background: var(--yellow-50, #fffbeb); color: var(--primary); font-weight: 700; border-right: 3px solid var(--primary); }
+    .sidebar-nav-item .icon { font-size: 18px; width: 22px; }
+    .sidebar-stats { padding: var(--space-4) var(--space-5); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+    .sidebar-stat { text-align: center; padding: var(--space-3); background: var(--surface-2); border-radius: var(--radius-md); }
+    .sidebar-stat-value { font-family: var(--font-display); font-size: 20px; font-weight: 900; color: var(--primary); }
+    .sidebar-stat-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .dashboard-main {}
+    .dash-panel { display: none; }
+    .dash-panel.active { display: block; animation: fade-in 0.25s ease; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .panel-title { font-family: var(--font-display); font-size: 26px; font-weight: 800; margin-bottom: var(--space-6); }
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-6); margin-bottom: var(--space-5); }
+    .order-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-4); transition: box-shadow var(--transition-base); }
+    .order-card:hover { box-shadow: var(--shadow-md); }
+    .order-card-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-5); background: var(--surface-2); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: var(--space-3); }
+    .order-number { font-weight: 800; font-size: 15px; color: var(--primary); font-family: var(--font-display); }
+    .order-date { font-size: 12px; color: var(--text-muted); }
+    .order-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-confirmed,.status-processing,.status-packed { background: #dbeafe; color: #1e40af; }
+    .status-out_for_delivery { background: #d1fae5; color: #065f46; }
+    .status-delivered { background: var(--yellow-100, #fff6cc); color: var(--yellow-800, #7a5200); }
+    .status-cancelled { background: #fee2e2; color: #991b1b; }
+    .order-card-body { padding: var(--space-4) var(--space-5); }
+    .order-items-preview { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
+    .order-item-thumb { width: 56px; height: 56px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-2); border: 2px solid var(--border); }
+    .order-item-thumb-more { width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-muted); border: 2px solid var(--border); }
+    .order-card-footer { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); border-top: 1px solid var(--border); flex-wrap: wrap; gap: var(--space-3); }
+    .order-total { font-size: 18px; font-weight: 800; color: var(--primary); font-family: var(--font-display); }
+    .addresses-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-bottom: var(--space-5); }
+    .address-card { border: 2px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); position: relative; transition: all var(--transition-fast); }
+    .address-card.default { border-color: var(--primary); background: var(--yellow-50, #fffbeb); }
+    .address-label-badge { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); margin-bottom: 8px; }
+    .address-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .address-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .address-actions { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
+    .default-badge { position: absolute; top: 12px; right: 12px; font-size: 10px; font-weight: 800; background: var(--primary); color: white; padding: 3px 8px; border-radius: var(--radius-full); }
+    .add-address-card { border: 2px dashed var(--border); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); cursor: pointer; transition: all var(--transition-fast); min-height: 160px; }
+    .add-address-card:hover { border-color: var(--primary); background: var(--yellow-50, #fffbeb); }
+    .profile-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+    .notif-item { display: flex; align-items: flex-start; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border); transition: background var(--transition-fast); }
+    .notif-item:hover { background: var(--surface-2); }
+    .notif-item.unread { background: var(--yellow-50, #fffbeb); }
+    .notif-icon { font-size: 24px; flex-shrink: 0; }
+    .notif-title { font-weight: 700; font-size: 14px; }
+    .notif-msg { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .notif-time { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+    .unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-top: 4px; flex-shrink: 0; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(4px); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal { background: var(--surface); border-radius: var(--radius-2xl); max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-xl); animation: modal-in 0.3s ease; }
+    @keyframes modal-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-title { font-size: 18px; font-weight: 800; }
+    .modal-close { width: 30px; height: 30px; border-radius: 6px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; border: none; }
+    .modal-body { padding: 24px; }
+    .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; }
+    @media (max-width: 900px) { .dashboard-layout { grid-template-columns: 1fr; } .dashboard-sidebar { position: static; } .addresses-grid { grid-template-columns: 1fr; } .profile-form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+<div class="container">
+  <div class="dashboard-layout">
+    <div class="dashboard-sidebar">
+      <div class="sidebar-card">
+        <div class="user-info-block">
+          <div class="user-avatar" id="dash-avatar">U</div>
+          <div class="user-name" id="dash-name">Loading...</div>
+          <div class="user-email" id="dash-email">...</div>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="sidebar-nav-item active" data-panel="overview" href="#overview"><span class="icon">📊</span>Overview</a>
+          <a class="sidebar-nav-item" data-panel="orders" href="#orders"><span class="icon">📦</span>My Orders</a>
+          <a class="sidebar-nav-item" data-panel="wishlist" href="#wishlist"><span class="icon">❤️</span>Wishlist</a>
+          <a class="sidebar-nav-item" data-panel="addresses" href="#addresses"><span class="icon">📍</span>Addresses</a>
+          <a class="sidebar-nav-item" data-panel="profile" href="#profile"><span class="icon">👤</span>Profile</a>
+          <a class="sidebar-nav-item" data-panel="notifications" href="#notifications"><span class="icon">🔔</span>Notifications</a>
+          <a class="sidebar-nav-item" data-panel="security" href="#security"><span class="icon">🔒</span>Security</a>
+          <a class="sidebar-nav-item" id="dash-logout" href="#" style="color:var(--red)"><span class="icon">🚪</span>Sign Out</a>
+        </nav>
+        <div class="sidebar-stats">
+          <div class="sidebar-stat"><div class="sidebar-stat-value" id="stat-orders">0</div><div class="sidebar-stat-label">Orders</div></div>
+          <div class="sidebar-stat"><div class="sidebar-stat-value" id="stat-wishlist">0</div><div class="sidebar-stat-label">Saved</div></div>
+          <div class="sidebar-stat"><div class="sidebar-stat-value" id="stat-points">0</div><div class="sidebar-stat-label">Points</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-main">
+      <!-- OVERVIEW -->
+      <div class="dash-panel active" id="panel-overview">
+        <h2 class="panel-title">Welcome back! 👋</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-bottom:var(--space-6)">
+          <div class="panel-card" style="text-align:center;padding:var(--space-5)">
+            <div style="font-size:28px;margin-bottom:6px">📦</div>
+            <div style="font-family:var(--font-display);font-size:26px;font-weight:900;color:var(--primary)" id="ov-orders">0</div>
+            <div style="font-size:12px;color:var(--text-muted)">Total Orders</div>
+          </div>
+          <div class="panel-card" style="text-align:center;padding:var(--space-5)">
+            <div style="font-size:28px;margin-bottom:6px">⭐</div>
+            <div style="font-family:var(--font-display);font-size:26px;font-weight:900;color:var(--accent)" id="ov-points">0</div>
+            <div style="font-size:12px;color:var(--text-muted)">Loyalty Points</div>
+          </div>
+          <div class="panel-card" style="text-align:center;padding:var(--space-5)">
+            <div style="font-size:28px;margin-bottom:6px">💰</div>
+            <div style="font-family:var(--font-display);font-size:26px;font-weight:900;color:var(--primary)" id="ov-spent">₦0</div>
+            <div style="font-size:12px;color:var(--text-muted)">Total Spent</div>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-5)">
+            <h3 style="font-size:17px;font-weight:800">Recent Orders</h3>
+            <button class="btn btn-ghost btn-sm" onclick="showPanel('orders')">View All →</button>
+          </div>
+          <div id="recent-orders-list"><div style="text-align:center;padding:32px;color:var(--text-muted)">Loading...</div></div>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="dash-panel" id="panel-orders">
+        <h2 class="panel-title">My Orders</h2>
+        <div style="display:flex;gap:var(--space-2);margin-bottom:var(--space-5);flex-wrap:wrap" id="order-filter-tabs">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="pending">Pending</button>
+          <button class="chip" data-filter="confirmed">Confirmed</button>
+          <button class="chip" data-filter="processing">Processing</button>
+          <button class="chip" data-filter="delivered">Delivered</button>
+          <button class="chip" data-filter="cancelled">Cancelled</button>
+        </div>
+        <div id="orders-list"><div style="text-align:center;padding:40px;color:var(--text-muted)">Loading...</div></div>
+      </div>
+
+      <!-- WISHLIST -->
+      <div class="dash-panel" id="panel-wishlist">
+        <h2 class="panel-title">My Wishlist ❤️</h2>
+        <div class="products-grid" id="wishlist-grid"><div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">Loading...</div></div>
+      </div>
+
+      <!-- ADDRESSES -->
+      <div class="dash-panel" id="panel-addresses">
+        <h2 class="panel-title">Saved Addresses</h2>
+        <div class="addresses-grid" id="addresses-grid"><div style="text-align:center;padding:40px;color:var(--text-muted)">Loading...</div></div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="dash-panel" id="panel-profile">
+        <h2 class="panel-title">My Profile</h2>
+        <div class="panel-card">
+          <form id="profile-form">
+            <div class="profile-form-grid">
+              <div class="form-group"><label class="form-label">First Name</label><input type="text" id="prof-firstname" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Last Name</label><input type="text" id="prof-lastname" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Email Address</label><input type="email" id="prof-email" class="form-control" disabled style="opacity:0.7"></div>
+              <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" id="prof-phone" class="form-control" placeholder="08012345678"></div>
+            </div>
+            <div style="margin-top:var(--space-5)">
+              <div style="font-size:14px;font-weight:700;margin-bottom:var(--space-3)">Preferences</div>
+              <label style="display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:var(--space-3);cursor:pointer"><input type="checkbox" id="pref-email" style="width:16px;height:16px;accent-color:var(--primary)" checked> Email notifications for orders</label>
+              <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer"><input type="checkbox" id="pref-newsletter" style="width:16px;height:16px;accent-color:var(--primary)"> Weekly deals newsletter</label>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:var(--space-6)">Save Changes</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="dash-panel" id="panel-notifications">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6)">
+          <h2 class="panel-title" style="margin:0">Notifications</h2>
+          <button class="btn btn-ghost btn-sm" id="mark-all-read-btn">Mark all read</button>
+        </div>
+        <div class="panel-card" style="padding:0;overflow:hidden">
+          <div id="notifications-list"><div style="text-align:center;padding:40px;color:var(--text-muted)">Loading...</div></div>
+        </div>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="dash-panel" id="panel-security">
+        <h2 class="panel-title">Security</h2>
+        <div class="panel-card" style="margin-bottom:var(--space-5)">
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:var(--space-5)">Change Password</h3>
+          <form id="password-form">
+            <div class="form-group" style="margin-bottom:var(--space-4)"><label class="form-label">Current Password</label><input type="password" id="cur-password" class="form-control" required></div>
+            <div class="form-group" style="margin-bottom:var(--space-4)"><label class="form-label">New Password</label><input type="password" id="new-password" class="form-control" required placeholder="Min. 8 characters"></div>
+            <div class="form-group" style="margin-bottom:var(--space-5)"><label class="form-label">Confirm New Password</label><input type="password" id="conf-password" class="form-control" required></div>
+            <button type="submit" class="btn btn-primary">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Address Modal -->
+<div id="address-modal" style="display:none">
+  <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-header"><div class="modal-title">Add New Address</div><button class="modal-close" onclick="closeModal()">×</button></div>
+      <div class="modal-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+          <div class="form-group"><label class="form-label">Label</label><select id="addr-label" class="form-control"><option value="Home">🏠 Home</option><option value="Work">🏢 Work</option><option value="Other">📍 Other</option></select></div>
+          <div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="new-addr-name" class="form-control" required></div>
+        </div>
+        <div class="form-group" style="margin-bottom:16px"><label class="form-label">Phone *</label><input type="tel" id="new-addr-phone" class="form-control" required placeholder="08012345678"></div>
+        <div class="form-group" style="margin-bottom:16px"><label class="form-label">Street Address *</label><input type="text" id="new-addr-street" class="form-control" required placeholder="15 Bourdillon Road, Ikoyi"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+          <div class="form-group"><label class="form-label">City *</label><input type="text" id="new-addr-city" class="form-control" value="Lagos" required></div>
+          <div class="form-group"><label class="form-label">State *</label><select id="new-addr-state" class="form-control"><option value="Lagos" selected>Lagos</option><option value="Abuja">Abuja</option><option value="Ogun">Ogun</option><option value="Oyo">Oyo</option><option value="Rivers">Rivers</option></select></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="checkbox" id="new-addr-default" style="accent-color:var(--primary)"> Set as default address</label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="save-addr-btn">Save Address</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import './js/modules/navbar.js';
+  import { auth, ordersApi, userApi, wishlistApi, notificationsApi, authApi } from './js/modules/api.js';
+  import { toast, fmt, renderProductCard } from './js/modules/ui.js';
+  import { handleAddToCart, handleWishlistToggle } from './js/modules/navbar.js';
+  import { localWishlist } from './js/modules/api.js';
+
+  if (!auth.isLoggedIn()) window.location.href = '/pages/auth.html?redirect=/pages/dashboard.html';
+
+  const user = auth.getUser();
+  document.getElementById('dash-avatar').textContent = (user?.firstName||'U')[0].toUpperCase();
+  document.getElementById('dash-name').textContent = `${user?.firstName||''} ${user?.lastName||''}`;
+  document.getElementById('dash-email').textContent = user?.email||'';
+  document.getElementById('prof-firstname').value = user?.firstName||'';
+  document.getElementById('prof-lastname').value = user?.lastName||'';
+  document.getElementById('prof-email').value = user?.email||'';
+  document.getElementById('prof-phone').value = user?.phone||'';
+
+  window.showPanel = (id) => {
+    document.querySelectorAll('.dash-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.sidebar-nav-item').forEach(n=>n.classList.remove('active'));
+    document.getElementById(`panel-${id}`)?.classList.add('active');
+    document.querySelector(`.sidebar-nav-item[data-panel="${id}"]`)?.classList.add('active');
+    window.location.hash = id;
+    loadPanel(id);
+  };
+
+  document.querySelectorAll('.sidebar-nav-item[data-panel]').forEach(item=>{
+    item.addEventListener('click',e=>{e.preventDefault();showPanel(item.dataset.panel);});
+  });
+
+  document.getElementById('dash-logout').addEventListener('click',e=>{
+    e.preventDefault();
+    auth.removeToken(); auth.removeUser();
+    toast.success('Signed out!');
+    setTimeout(()=>window.location.href='/',600);
+  });
+
+  const loadPanel = (panel) => {
+    if(panel==='overview') loadOverview();
+    else if(panel==='orders') loadOrders();
+    else if(panel==='wishlist') loadWishlist();
+    else if(panel==='addresses') loadAddresses();
+    else if(panel==='notifications') loadNotifications();
+  };
+
+  // OVERVIEW
+  const loadOverview = async () => {
+    try {
+      const res = await ordersApi.getAll({limit:5});
+      const orders = res.data?.orders||[];
+      const total = res.meta?.total||orders.length;
+      const spent = orders.reduce((s,o)=>s+(o.pricing?.total||0),0);
+      document.getElementById('ov-orders').textContent = total;
+      document.getElementById('stat-orders').textContent = total;
+      document.getElementById('ov-spent').textContent = fmt.currency(spent);
+      document.getElementById('ov-points').textContent = user?.loyaltyPoints||0;
+      document.getElementById('stat-points').textContent = user?.loyaltyPoints||0;
+      const el = document.getElementById('recent-orders-list');
+      el.innerHTML = orders.length ? orders.map(o=>renderOrder(o)).join('') :
+        `<div class="empty-state"><div class="empty-state__icon">📦</div><div class="empty-state__title">No orders yet</div><a href="/pages/products.html" class="btn btn-primary" style="margin-top:12px">Start Shopping →</a></div>`;
+    } catch(e){}
+    try {
+      const w = await wishlistApi.get();
+      const cnt = w.data?.wishlist?.products?.length||0;
+      document.getElementById('stat-wishlist').textContent = cnt;
+    } catch(e){}
+  };
+
+  const renderOrder = (order) => {
+    const items = order.items||[];
+    const preview = items.slice(0,3);
+    const extra = items.length-3;
+    const statusClass = `status-${order.status}`;
+    return `<div class="order-card">
+      <div class="order-card-header">
+        <div><div class="order-number">#${order.orderNumber}</div><div class="order-date">${fmt.date(order.createdAt)} · ${items.length} item${items.length!==1?'s':''}</div></div>
+        <span class="order-status ${statusClass}">${fmt.orderStatus(order.status)}</span>
+      </div>
+      <div class="order-card-body">
+        <div class="order-items-preview">
+          ${preview.map(item=>`<img class="order-item-thumb" src="${item.image||'/frontend/assets/images/placeholder.jpg'}" alt="${item.name}" onerror="this.src='/frontend/assets/images/placeholder.jpg'">`).join('')}
+          ${extra>0?`<div class="order-item-thumb-more">+${extra}</div>`:''}
+        </div>
+      </div>
+      <div class="order-card-footer">
+        <div class="order-total">${fmt.currency(order.pricing?.total)}</div>
+        <div style="display:flex;gap:8px">
+          ${['pending','confirmed'].includes(order.status)?`<button class="btn btn-sm" style="background:var(--red-light);color:var(--red)" onclick="cancelOrder('${order._id}')">Cancel</button>`:''}
+          <a href="/pages/products.html" class="btn btn-ghost btn-sm">Reorder</a>
+        </div>
+      </div>
+    </div>`;
+  };
+
+  // ORDERS
+  let orderFilter = 'all';
+  const loadOrders = async () => {
+    const el = document.getElementById('orders-list');
+    el.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted)">Loading...</div>';
+    try {
+      const params = {limit:20};
+      if(orderFilter!=='all') params.status = orderFilter;
+      const res = await ordersApi.getAll(params);
+      const orders = res.data?.orders||[];
+      el.innerHTML = orders.length ? orders.map(o=>renderOrder(o)).join('') :
+        `<div class="empty-state"><div class="empty-state__icon">📦</div><div class="empty-state__title">No ${orderFilter!=='all'?orderFilter:''} orders</div></div>`;
+    } catch(e) { el.innerHTML='<div class="empty-state"><div class="empty-state__icon">⚠️</div><div class="empty-state__title">Failed to load orders</div></div>'; }
+  };
+
+  window.cancelOrder = async (id) => {
+    if(!confirm('Cancel this order?')) return;
+    try { await ordersApi.cancel(id,'Cancelled by customer'); toast.success('Order cancelled.'); loadOrders(); }
+    catch(e) { toast.error(e.message||'Failed to cancel.'); }
+  };
+
+  document.querySelectorAll('[data-filter]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      orderFilter=btn.dataset.filter;
+      loadOrders();
+    });
+  });
+
+  // WISHLIST
+  const loadWishlist = async () => {
+    const grid = document.getElementById('wishlist-grid');
+    try {
+      const res = await wishlistApi.get();
+      const products = res.data?.wishlist?.products||[];
+      document.getElementById('stat-wishlist').textContent = products.length;
+      if(!products.length){ grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-state__icon">❤️</div><div class="empty-state__title">Wishlist is empty</div><a href="/pages/products.html" class="btn btn-primary" style="margin-top:12px">Browse Products →</a></div>`; return; }
+      grid.innerHTML = products.map(p=>renderProductCard(p,{localWishlist})).join('');
+      grid.querySelectorAll('.cart-btn').forEach(btn=>{btn.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();await handleAddToCart(btn.dataset.productId);});});
+      grid.querySelectorAll('.wishlist-btn').forEach(btn=>{btn.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();await handleWishlistToggle(btn.dataset.productId,btn);setTimeout(()=>loadWishlist(),500);});});
+    } catch(e){ grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-state__icon">⚠️</div><div class="empty-state__title">Failed to load</div></div>'; }
+  };
+
+  // ADDRESSES
+  const loadAddresses = async () => {
+    const grid = document.getElementById('addresses-grid');
+    try {
+      const res = await authApi.getMe();
+      const addresses = res.data?.user?.addresses||[];
+      grid.innerHTML = addresses.map(addr=>`
+        <div class="address-card ${addr.isDefault?'default':''}">
+          ${addr.isDefault?'<div class="default-badge">Default</div>':''}
+          <div class="address-label-badge">📍 ${addr.label||'Home'}</div>
+          <div class="address-name">${addr.fullName}</div>
+          <div class="address-text">${addr.street}, ${addr.city}, ${addr.state}, ${addr.country}</div>
+          <div class="address-text" style="margin-top:4px">📞 ${addr.phone}</div>
+          <div class="address-actions">
+            <button class="btn btn-ghost btn-sm del-addr" data-id="${addr._id}">🗑️ Delete</button>
+          </div>
+        </div>`).join('') + `<div class="add-address-card" id="add-addr-trigger"><div style="font-size:32px">➕</div><div style="font-size:14px;font-weight:600;color:var(--text-secondary)">Add New Address</div></div>`;
+      document.getElementById('add-addr-trigger')?.addEventListener('click',()=>{document.getElementById('address-modal').style.display='block';});
+      document.querySelectorAll('.del-addr').forEach(btn=>{
+        btn.addEventListener('click',async()=>{
+          if(!confirm('Delete this address?')) return;
+          try { await userApi.deleteAddress(btn.dataset.id); toast.success('Deleted.'); loadAddresses(); }
+          catch(e){ toast.error('Failed to delete.'); }
+        });
+      });
+    } catch(e){}
+  };
+
+  document.getElementById('save-addr-btn').addEventListener('click',async()=>{
+    const data = {label:document.getElementById('addr-label').value,fullName:document.getElementById('new-addr-name').value.trim(),phone:document.getElementById('new-addr-phone').value.trim(),street:document.getElementById('new-addr-street').value.trim(),city:document.getElementById('new-addr-city').value.trim(),state:document.getElementById('new-addr-state').value,country:'Nigeria',isDefault:document.getElementById('new-addr-default').checked};
+    if(!data.fullName||!data.phone||!data.street){toast.warning('Please fill required fields.');return;}
+    try { await userApi.addAddress(data); toast.success('Address added!'); closeModal(); loadAddresses(); }
+    catch(e){ toast.error(e.message||'Failed to add address.'); }
+  });
+
+  window.closeModal = ()=>{ document.getElementById('address-modal').style.display='none'; };
+
+  // NOTIFICATIONS
+  const loadNotifications = async () => {
+    const el = document.getElementById('notifications-list');
+    try {
+      const res = await notificationsApi.getAll();
+      const notifs = res.data?.notifications||[];
+      const icons = {order:'📦',delivery:'🚚',promotion:'🎁',system:'⚙️'};
+      el.innerHTML = notifs.length ? notifs.map(n=>`
+        <div class="notif-item ${!n.isRead?'unread':''}">
+          <div class="notif-icon">${icons[n.type]||'🔔'}</div>
+          <div style="flex:1">
+            <div class="notif-title">${n.title}</div>
+            <div class="notif-msg">${n.message}</div>
+            <div class="notif-time">${fmt.timeAgo(n.createdAt)}</div>
+          </div>
+          ${!n.isRead?'<div class="unread-dot"></div>':''}
+        </div>`).join('') :
+        '<div class="empty-state" style="padding:40px"><div class="empty-state__icon">🔔</div><div class="empty-state__title">No notifications</div></div>';
+    } catch(e){}
+  };
+
+  document.getElementById('mark-all-read-btn').addEventListener('click',async()=>{
+    try { await notificationsApi.markAllRead(); toast.success('All marked as read.'); loadNotifications(); }
+    catch(e){}
+  });
+
+  // PROFILE
+  document.getElementById('profile-form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    try {
+      const res = await userApi.updateProfile({firstName:document.getElementById('prof-firstname').value.trim(),lastName:document.getElementById('prof-lastname').value.trim(),phone:document.getElementById('prof-phone').value.trim(),preferences:{notifications:{email:document.getElementById('pref-email').checked},newsletter:document.getElementById('pref-newsletter').checked}});
+      auth.setUser(res.data.user);
+      toast.success('Profile updated!');
+    } catch(e){ toast.error(e.message||'Failed to update.'); }
+  });
+
+  // SECURITY
+  document.getElementById('password-form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const np = document.getElementById('new-password').value;
+    if(np!==document.getElementById('conf-password').value){toast.error('Passwords do not match.');return;}
+    try { await authApi.updatePassword({currentPassword:document.getElementById('cur-password').value,newPassword:np}); toast.success('Password updated!'); e.target.reset(); }
+    catch(e){ toast.error(e.message||'Failed to update password.'); }
+  });
+
+  // Init
+  const hash = window.location.hash.replace('#','');
+  if(hash&&document.getElementById(`panel-${hash}`)) showPanel(hash);
+  else loadOverview();
+</script>
+</body>
+</html>

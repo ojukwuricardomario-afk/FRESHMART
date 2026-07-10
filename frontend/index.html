@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FreshMart - Your premium online supermarket. Fresh groceries, daily essentials, delivered fast to your doorstep in Lagos.">
+  <meta name="theme-color" content="#d48f00">
+  <title>FreshMart – Fresh Groceries Delivered</title>
+
+  <!-- Preconnect fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/home.css">
+
+  <style>
+    /* Page-specific overrides */
+    body { background: var(--cream-50); }
+    .main-content { background: var(--cream-50); }
+  </style>
+</head>
+<body>
+
+<!-- Navbar injected here by navbar.js -->
+<nav class="navbar" id="navbar"></nav>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- ==================== HERO SLIDER ==================== -->
+  <section class="hero" aria-label="Featured promotions">
+    <div class="hero-decor">
+      <div class="hero-decor-circle"></div>
+      <div class="hero-decor-circle"></div>
+      <div class="hero-decor-circle"></div>
+    </div>
+
+    <div class="hero-slides" id="hero-slides">
+      <!-- Slide 1 -->
+      <div class="hero-slide active">
+        <div class="container" style="display:contents">
+          <div class="hero-content" style="padding-left:max(20px, calc((100vw - 1320px)/2 + 20px))">
+            <div class="hero-label">🛒 Weekly Fresh Deals</div>
+            <h1 class="hero-title">
+              Fresh Groceries<br>
+              <span class="highlight">Delivered Fast</span>
+            </h1>
+            <p class="hero-subtitle">
+              Shop from 10,000+ products. From fresh produce to household essentials — delivered to your door in hours.
+            </p>
+            <div class="hero-actions">
+              <a href="/pages/products.html" class="hero-btn-primary">Shop Now →</a>
+              <a href="/pages/products.html?category=Fruits+%26+Vegetables" class="hero-btn-secondary">🥦 Fresh Produce</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat__number">10K+</div>
+                <div class="hero-stat__label">Products</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat__number">2hr</div>
+                <div class="hero-stat__label">Express Delivery</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat__number">50K+</div>
+                <div class="hero-stat__label">Happy Customers</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-image-wrap" style="padding-right:max(20px, calc((100vw - 1320px)/2 + 20px))">
+            <div class="hero-image-blob"></div>
+            <img class="hero-product-img" src="/assets/images/hero-produce.png"
+              alt="Fresh vegetables basket"
+              onerror="this.style.fontSize='120px';this.style.lineHeight='1';this.outerHTML='<div style=\'font-size:140px;text-align:center;filter:drop-shadow(0 24px 48px rgba(0,0,0,0.3));animation:float 4s ease-in-out infinite\'>🥗</div>'">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide">
+        <div class="container" style="display:contents">
+          <div class="hero-content" style="padding-left:max(20px, calc((100vw - 1320px)/2 + 20px))">
+            <div class="hero-label">🔥 Flash Sale — Ends Soon</div>
+            <h1 class="hero-title">
+              Up to <span class="highlight">50% Off</span><br>Dairy & Eggs
+            </h1>
+            <p class="hero-subtitle">
+              Premium quality dairy products at unbeatable prices. Sourced fresh from top farms daily.
+            </p>
+            <div class="hero-actions">
+              <a href="/pages/products.html?category=Dairy+%26+Eggs" class="hero-btn-primary">Shop Dairy ⚡</a>
+              <a href="/pages/products.html?isOnSale=true" class="hero-btn-secondary">All Deals</a>
+            </div>
+          </div>
+          <div class="hero-image-wrap" style="padding-right:max(20px, calc((100vw - 1320px)/2 + 20px))">
+            <div class="hero-image-blob"></div>
+            <div style="font-size:160px;text-align:center;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 24px 48px rgba(0,0,0,0.3))">🥛</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide">
+        <div class="container" style="display:contents">
+          <div class="hero-content" style="padding-left:max(20px, calc((100vw - 1320px)/2 + 20px))">
+            <div class="hero-label">🌱 Go Organic</div>
+            <h1 class="hero-title">
+              100% Organic<br><span class="highlight">Farm Fresh</span>
+            </h1>
+            <p class="hero-subtitle">
+              Certified organic produce. No pesticides, no compromise. Just pure nutrition for your family.
+            </p>
+            <div class="hero-actions">
+              <a href="/pages/products.html?isOrganic=true" class="hero-btn-primary">Shop Organic 🌱</a>
+            </div>
+          </div>
+          <div class="hero-image-wrap" style="padding-right:max(20px, calc((100vw - 1320px)/2 + 20px))">
+            <div class="hero-image-blob"></div>
+            <div style="font-size:160px;text-align:center;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 24px 48px rgba(0,0,0,0.3))">🥑</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero arrows -->
+    <button class="hero-arrow hero-arrow-prev" id="hero-prev" aria-label="Previous">‹</button>
+    <button class="hero-arrow hero-arrow-next" id="hero-next" aria-label="Next">›</button>
+
+    <!-- Hero dots -->
+    <div class="hero-nav" id="hero-dots">
+      <div class="hero-dot active" data-slide="0"></div>
+      <div class="hero-dot" data-slide="1"></div>
+      <div class="hero-dot" data-slide="2"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PROMO STRIP ==================== -->
+  <div class="container">
+    <div class="promo-strip" style="margin-top:var(--space-8)" data-animate>
+      <div class="promo-card stagger-1">
+        <div class="promo-card__icon">🚚</div>
+        <div>
+          <div class="promo-card__title">Free Delivery</div>
+          <div class="promo-card__desc">On orders above ₦15,000</div>
+        </div>
+      </div>
+      <div class="promo-card stagger-2">
+        <div class="promo-card__icon">🔄</div>
+        <div>
+          <div class="promo-card__title">Easy Returns</div>
+          <div class="promo-card__desc">7-day hassle-free returns</div>
+        </div>
+      </div>
+      <div class="promo-card stagger-3">
+        <div class="promo-card__icon">🔒</div>
+        <div>
+          <div class="promo-card__title">Secure Payment</div>
+          <div class="promo-card__desc">100% secure checkout</div>
+        </div>
+      </div>
+      <div class="promo-card stagger-4">
+        <div class="promo-card__icon">📞</div>
+        <div>
+          <div class="promo-card__title">24/7 Support</div>
+          <div class="promo-card__desc">Round-the-clock assistance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CATEGORIES ==================== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <div class="section-header__left">
+          <div class="section-label">Browse by</div>
+          <h2 class="section-title">Shop by <em>Category</em></h2>
+        </div>
+        <a href="/pages/products.html" class="view-all">All Categories</a>
+      </div>
+      <div class="categories-grid" id="categories-grid">
+        <!-- Populated by JS -->
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-xl)"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-xl)"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-xl)"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-xl)"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-xl)"></div>
+        <div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-xl)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FLASH SALE ==================== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="flash-sale-section" id="flash-sale-section" data-animate>
+        <div class="flash-sale-header">
+          <div class="flash-sale-title">
+            <div class="flash-sale-icon">⚡</div>
+            <div>
+              <div class="flash-title-text">Flash Sale</div>
+              <div class="flash-subtitle">Limited time offers — grab before they're gone!</div>
+            </div>
+          </div>
+          <div class="countdown" id="countdown">
+            <div class="countdown-unit">
+              <div class="countdown-number" id="cd-hours">00</div>
+              <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-unit">
+              <div class="countdown-number" id="cd-mins">00</div>
+              <div class="countdown-label">Mins</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-unit">
+              <div class="countdown-number" id="cd-secs">00</div>
+              <div class="countdown-label">Secs</div>
+            </div>
+          </div>
+        </div>
+        <div class="products-grid" id="flash-sale-products" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))">
+          <!-- Flash products loaded by JS -->
+          ${Array(4).fill('<div class="skeleton" style="aspect-ratio:0.85;border-radius:var(--radius-lg)"></div>').join('')}
+        </div>
+        <div style="text-align:center;margin-top:var(--space-6)">
+          <a href="/pages/products.html?isOnSale=true" class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.08)">View All Deals →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED PRODUCTS ==================== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <div class="section-header__left">
+          <div class="section-label">Hand-picked</div>
+          <h2 class="section-title">Featured <em>Products</em></h2>
+        </div>
+        <a href="/pages/products.html?isFeatured=true" class="view-all">See All</a>
+      </div>
+      <div class="products-grid" id="featured-products">
+        <!-- Skeleton -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROMO BANNERS ==================== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="promo-banners" data-animate>
+        <!-- Large banner -->
+        <a href="/pages/products.html?category=Fruits+%26+Vegetables" class="promo-banner">
+          <div class="promo-banner-bg" style="background: linear-gradient(135deg, #1a4d2e, #f5b800);"></div>
+          <div class="promo-banner-overlay"></div>
+          <div class="promo-banner-content">
+            <div class="promo-banner-tag">🌿 Organic Collection</div>
+            <div class="promo-banner-title">Farm-Fresh<br>Produce Daily</div>
+            <div class="promo-banner-subtitle">Direct from local farmers to your doorstep. 100% natural, zero pesticides.</div>
+            <div class="promo-banner-cta">Shop Fresh →</div>
+          </div>
+        </a>
+
+        <!-- Two small banners -->
+        <div class="promo-banners-sm">
+          <a href="/pages/products.html?category=Meat+%26+Seafood" class="promo-banner promo-banner-sm">
+            <div class="promo-banner-bg" style="background: linear-gradient(135deg, #2c1654, #6b2fad);"></div>
+            <div class="promo-banner-overlay"></div>
+            <div class="promo-banner-content">
+              <div class="promo-banner-tag">🥩 Premium Cuts</div>
+              <div class="promo-banner-title" style="font-size:22px">Fresh Meat<br>& Seafood</div>
+              <div class="promo-banner-cta" style="font-size:12px">Shop Now</div>
+            </div>
+          </a>
+          <a href="/pages/products.html?category=Bakery+%26+Bread" class="promo-banner promo-banner-sm">
+            <div class="promo-banner-bg" style="background: linear-gradient(135deg, #7c3d12, #c85a1e);"></div>
+            <div class="promo-banner-overlay"></div>
+            <div class="promo-banner-content">
+              <div class="promo-banner-tag">🍞 Freshly Baked</div>
+              <div class="promo-banner-title" style="font-size:22px">Artisan<br>Bakery</div>
+              <div class="promo-banner-cta" style="font-size:12px">Shop Now</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BEST SELLERS ==================== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <div class="section-header__left">
+          <div class="section-label">Most Popular</div>
+          <h2 class="section-title">Best <em>Sellers</em></h2>
+        </div>
+        <a href="/pages/products.html?sortBy=best_selling" class="view-all">See All</a>
+      </div>
+      <div class="products-grid" id="best-sellers"></div>
+    </div>
+  </section>
+
+  <!-- ==================== NEW ARRIVALS ==================== -->
+  <section class="section-sm" style="background:var(--yellow-50);padding:var(--space-12) 0">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <div class="section-header__left">
+          <div class="section-label">Just In</div>
+          <h2 class="section-title">New <em>Arrivals</em></h2>
+        </div>
+        <a href="/pages/products.html?isNewArrival=true" class="view-all">See All</a>
+      </div>
+      <div class="products-grid" id="new-arrivals"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <div class="section-header__left">
+          <div class="section-label">Customer Love</div>
+          <h2 class="section-title">What Our Customers <em>Say</em></h2>
+        </div>
+      </div>
+      <div class="testimonials-grid" data-animate>
+        <div class="testimonial-card stagger-1">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">FreshMart has completely changed how I shop for groceries. The produce is always fresh and delivery is incredibly fast. I get everything within 2 hours!</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-name">Adaeze Okonkwo</div>
+              <div class="testimonial-location">📍 Lekki, Lagos</div>
+              <div class="testimonial-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card stagger-2">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Best online supermarket in Lagos! The variety is amazing and their prices beat any local market. My family loves the organic section especially.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">K</div>
+            <div>
+              <div class="testimonial-name">Kunle Adeyemi</div>
+              <div class="testimonial-location">📍 Ikeja, Lagos</div>
+              <div class="testimonial-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card stagger-3">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">I love that I can schedule my grocery delivery for specific times. The quality control is exceptional — I've never received anything that wasn't fresh.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">N</div>
+            <div>
+              <div class="testimonial-name">Ngozi Eze</div>
+              <div class="testimonial-location">📍 Victoria Island, Lagos</div>
+              <div class="testimonial-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="newsletter-section" data-animate>
+        <div class="newsletter-label">Stay in the loop</div>
+        <h2 class="newsletter-title">Get Fresh Deals<br>in Your Inbox</h2>
+        <p class="newsletter-subtitle">Subscribe for exclusive weekly deals, new arrivals, and seasonal recipes.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email">
+          <button type="submit" class="newsletter-btn">Subscribe 🎉</button>
+        </form>
+        <p style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:12px">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text" style="font-family:var(--font-display);font-size:26px;font-weight:900;margin-bottom:8px">
+          Fresh<span style="color:var(--yellow-400, #ffd033);font-style:italic">Mart</span>
+        </div>
+        <p class="footer-desc">
+          Your trusted online supermarket in Lagos. Fresh groceries, daily essentials, and premium products — delivered fast to your doorstep.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Facebook">f</a>
+          <a href="#" class="footer-social" aria-label="Instagram">ig</a>
+          <a href="#" class="footer-social" aria-label="Twitter">x</a>
+          <a href="#" class="footer-social" aria-label="WhatsApp">w</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <div class="footer-links">
+          <a href="/pages/products.html" class="footer-link">All Products</a>
+          <a href="/pages/products.html?isFeatured=true" class="footer-link">Featured</a>
+          <a href="/pages/products.html?isNewArrival=true" class="footer-link">New Arrivals</a>
+          <a href="/pages/products.html?isOnSale=true" class="footer-link">Today's Deals</a>
+          <a href="/pages/products.html?isOrganic=true" class="footer-link">Organic Shop</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Support</div>
+        <div class="footer-links">
+          <a href="/pages/help.html" class="footer-link">Help Center</a>
+          <a href="/pages/track-order.html" class="footer-link">Track Order</a>
+          <a href="#" class="footer-link">Return Policy</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📍</span>
+          <span>12 Commerce Road, Lekki Phase 1, Lagos, Nigeria</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📞</span>
+          <span>+234-800-FRESH-MART</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📧</span>
+          <span>support@freshmart.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">⏰</span>
+          <span>Mon–Sun: 6:00 AM – 10:00 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2025 FreshMart. All rights reserved.</div>
+      <div class="footer-payment-icons">
+        <div class="payment-icon">Paystack</div>
+        <div class="payment-icon">Flutterwave</div>
+        <div class="payment-icon">Visa</div>
+        <div class="payment-icon">Mastercard</div>
+        <div class="payment-icon">Bank Transfer</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script type="module">
+  import './js/modules/navbar.js';
+  import { productsApi } from './js/modules/api.js';
+  import { renderProductCard, skeleton, toast, initScrollAnimations, startCountdown, fmt } from './js/modules/ui.js';
+  import { handleAddToCart, handleWishlistToggle } from './js/modules/navbar.js';
+  import { localWishlist } from './js/modules/api.js';
+
+  const CATEGORY_ICONS = {
+    'Fruits & Vegetables': '🥦', 'Dairy & Eggs': '🥛', 'Meat & Seafood': '🥩',
+    'Bakery & Bread': '🍞', 'Beverages': '🥤', 'Snacks & Chips': '🍿',
+    'Frozen Foods': '🧊', 'Canned Goods': '🥫', 'Condiments & Sauces': '🫙',
+    'Cereals & Breakfast': '🥣', 'Pasta & Rice': '🍚', 'Cleaning & Household': '🧹',
+    'Personal Care': '🧴', 'Baby Products': '👶', 'Pet Supplies': '🐾',
+    'Health & Wellness': '💊', 'Organic & Natural': '🌱', 'International Foods': '🌍'
+  };
+
+  // ========== HERO SLIDER ==========
+  class HeroSlider {
+    constructor() {
+      this.slides = document.querySelectorAll('.hero-slide');
+      this.dots = document.querySelectorAll('.hero-dot');
+      this.current = 0;
+      this.autoplayInterval = null;
+      this.init();
+    }
+
+    init() {
+      document.getElementById('hero-prev')?.addEventListener('click', () => this.prev());
+      document.getElementById('hero-next')?.addEventListener('click', () => this.next());
+      document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        dot.addEventListener('click', () => this.goTo(i));
+      });
+      this.autoplay();
+      document.querySelector('.hero')?.addEventListener('mouseenter', () => clearInterval(this.autoplayInterval));
+      document.querySelector('.hero')?.addEventListener('mouseleave', () => this.autoplay());
+    }
+
+    goTo(index) {
+      this.slides[this.current].classList.add('exit');
+      this.slides[this.current].classList.remove('active');
+      this.dots[this.current].classList.remove('active');
+      setTimeout(() => this.slides[this.current - 1 < 0 ? this.slides.length - 1 : this.current]?.classList.remove('exit'), 600);
+      this.current = (index + this.slides.length) % this.slides.length;
+      this.slides[this.current].classList.add('active');
+      this.dots[this.current].classList.add('active');
+    }
+
+    next() { this.goTo(this.current + 1); }
+    prev() { this.goTo(this.current - 1); }
+    autoplay() { this.autoplayInterval = setInterval(() => this.next(), 5000); }
+  }
+
+  new HeroSlider();
+
+  // ========== LOAD HOME DATA ==========
+  async function loadHomeData() {
+    // Skeleton
+    document.getElementById('featured-products').innerHTML = skeleton.productGrid(8);
+    document.getElementById('best-sellers').innerHTML = skeleton.productGrid(8);
+    document.getElementById('new-arrivals').innerHTML = skeleton.productGrid(8);
+
+    try {
+      const res = await productsApi.getHomeData();
+      const { featured, bestSellers, newArrivals, flashSales, categories } = res.data;
+
+      // Categories
+      const catGrid = document.getElementById('categories-grid');
+      if (categories?.length) {
+        catGrid.innerHTML = categories.slice(0, 12).map(cat => {
+          const icon = CATEGORY_ICONS[cat._id] || '🛒';
+          return `
+            <a href="/pages/products.html?category=${encodeURIComponent(cat._id)}" class="category-card">
+              <div class="category-card__icon">${icon}</div>
+              <div class="category-card__name">${cat._id}</div>
+              <div class="category-card__count">${cat.count} items</div>
+            </a>`;
+        }).join('');
+      }
+
+      // Flash sale
+      if (flashSales?.length) {
+        const endTime = new Date(Date.now() + 6 * 60 * 60 * 1000); // 6hrs from now (demo)
+        startCountdown(endTime, {
+          hours: document.getElementById('cd-hours'),
+          mins: document.getElementById('cd-mins'),
+          secs: document.getElementById('cd-secs')
+        });
+
+        document.getElementById('flash-sale-products').innerHTML = flashSales.map(p => {
+          const salePrice = p.flashSale?.price || p.discountPrice || p.price;
+          const pct = fmt.discount(p.price, salePrice);
+          const sold = p.flashSale?.soldCount || 0;
+          const total = p.flashSale?.quantityLimit || p.stock || 100;
+          const progressPct = Math.min(100, (sold / total) * 100);
+          const img = p.images?.[0]?.url || p.images?.[0] || '';
+          return `
+            <div class="flash-product-card" onclick="location.href='/pages/product.html?slug=${p.slug}'">
+              <div class="flash-product-card__img-wrap">
+                ${img ? `<img class="flash-product-card__img" src="${img}" alt="${p.name}" loading="lazy">` :
+                  `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px">🛒</div>`}
+                <span class="badge badge-sale" style="position:absolute;top:8px;left:8px">-${pct}%</span>
+              </div>
+              <div class="flash-product-card__body">
+                <div class="flash-product-card__name">${p.name}</div>
+                <div class="flash-prices">
+                  <span class="flash-current">${fmt.currency(salePrice)}</span>
+                  <span class="flash-original">${fmt.currency(p.price)}</span>
+                </div>
+                <div class="flash-progress">
+                  <div class="flash-progress-bar" style="width:${progressPct}%"></div>
+                </div>
+                <div class="flash-sold-text">${sold} sold of ${total}</div>
+                <button class="add-to-cart-btn cart-btn" data-product-id="${p._id}"
+                  style="width:100%;border-radius:var(--radius-md);margin-top:10px;height:38px;font-size:13px;font-weight:700">
+                  Add to Cart +
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      } else {
+        document.getElementById('flash-sale-section').style.display = 'none';
+      }
+
+      // Render product grids
+      const renderGrid = (el, products) => {
+        el.innerHTML = products?.length
+          ? products.map(p => renderProductCard(p, { localWishlist })).join('')
+          : `<div class="empty-state"><div class="empty-state__icon">📦</div><p class="empty-state__title">Coming soon!</p></div>`;
+      };
+
+      renderGrid(document.getElementById('featured-products'), featured);
+      renderGrid(document.getElementById('best-sellers'), bestSellers);
+      renderGrid(document.getElementById('new-arrivals'), newArrivals);
+
+      // Attach cart & wishlist handlers
+      attachCardHandlers();
+
+    } catch (err) {
+      console.error('Failed to load home data:', err);
+      ['featured-products','best-sellers','new-arrivals'].forEach(id => {
+        document.getElementById(id).innerHTML = `<div class="empty-state"><div class="empty-state__icon">⚠️</div><p class="empty-state__title">Unable to load products</p><p class="empty-state__text">Please refresh or check your connection.</p></div>`;
+      });
+    }
+  }
+
+  function attachCardHandlers() {
+    // Add to cart buttons
+    document.querySelectorAll('.cart-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const productId = btn.dataset.productId;
+        if (!productId) return;
+        btn.style.opacity = '0.7';
+        btn.style.pointerEvents = 'none';
+        await handleAddToCart(productId);
+        btn.style.opacity = '';
+        btn.style.pointerEvents = '';
+      });
+    });
+
+    // Wishlist buttons
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        handleWishlistToggle(btn.dataset.productId, btn);
+      });
+    });
+  }
+
+  // Newsletter
+  document.getElementById('newsletter-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = e.target.querySelector('input').value;
+    toast.success(`🎉 Subscribed! Check ${email} for your welcome offer.`);
+    e.target.reset();
+  });
+
+  // Init
+  initScrollAnimations();
+  loadHomeData();
+</script>
+
+</body>
+</html>
